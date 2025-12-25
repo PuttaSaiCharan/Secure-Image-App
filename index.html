@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 Secure Image Encryption | Military-Grade Security</title>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-light: #60a5fa;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+            --shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
+            --shadow-lg: 0 10px 40px rgba(15, 23, 42, 0.12);
+            --radius: 12px;
+            --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+            --gradient-dark: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Roboto', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 16px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-primary);
+            color: #fff;
+            text-align: center;
+            padding: 80px 24px 120px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></svg>') repeat;
+            opacity: 0.3;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-icon {
+            font-size: 4rem;
+            margin-bottom: 24px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+        .hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 620px;
+            margin: 0 auto 32px;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+        .hero-features {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        .hero-feature::before {
+            content: '✓';
+            font-weight: bold;
+            background: rgba(255,255,255,0.2);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px 48px;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+            margin-bottom: 48px;
+        }
+
+        /* Section Cards */
+        .section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        .section:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+        .section h2 {
+            color: var(--text);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 0 24px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border);
+        }
+        .section h2 .icon {
+            font-size: 1.4em;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 24px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+        .form-group input[type="file"],
+        .form-group input[type="password"],
+        .form-group input[type="email"],
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            background: #fff;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: inherit;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
+        }
+        .btn-secondary {
+            background: var(--gradient-dark);
+            color: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+        .btn-secondary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(30, 41, 59, 0.3);
+        }
+        .btn-info {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            color: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+        .btn-info:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.3);
+        }
+        .btn-google {
+            background: #fff;
+            color: var(--text);
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            margin-top: 12px;
+        }
+        .btn-google:hover {
+            background: #f8fafc;
+            border-color: var(--primary-light);
+        }
+
+        /* Auth Container */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: var(--bg);
+        }
+        .auth-card {
+            background: var(--card-bg);
+            padding: 48px 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 440px;
+            border: 1px solid var(--border);
+        }
+        .auth-card h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .auth-card > p {
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            text-align: center;
+        }
+        .auth-section h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .auth-section input {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+        .auth-section input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        .auth-section a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .auth-section a:hover {
+            text-decoration: underline;
+        }
+
+        /* User Info */
+        .user-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            padding: 14px 20px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+            font-weight: 500;
+            border: 1px solid var(--border);
+        }
+
+        /* Messages */
+        .message {
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 500;
+            border-left: 4px solid;
+        }
+        .message.success {
+            background: #d1fae5;
+            color: #065f46;
+            border-color: var(--success);
+        }
+        .message.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: var(--error);
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+        }
+        .modal-content {
+            background: var(--card-bg);
+            margin: 8% auto;
+            padding: 32px;
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 500px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+        .modal-content h3 {
+            margin-top: 0;
+            color: var(--text);
+        }
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 16px;
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .close:hover {
+            color: var(--text);
+        }
+
+        /* File Info */
+        .file-info {
+            margin-top: 8px;
+            padding: 10px 12px;
+            background: #f1f5f9;
+            border-radius: 6px;
+            font-size: 14px;
+            color: var(--text-muted);
+            border-left: 3px solid var(--primary);
+        }
+
+        /* PIN Strength */
+        .pin-strength {
+            margin-top: 8px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .pin-strength.weak { background: #fee2e2; color: #991b1b; }
+        .pin-strength.medium { background: #fef3c7; color: #92400e; }
+        .pin-strength.strong { background: #d1fae5; color: #065f46; }
+
+        /* Password Toggle */
+        .password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            user-select: none;
+            transition: color 0.2s;
+        }
+        .password-toggle:hover {
+            color: var(--text);
+        }
+        .password-wrapper input {
+            padding-right: 45px !important;
+        }
+
+        /* Results */
+        .result-section {
+            margin-top: 20px;
+            padding: 16px 18px;
+            border-radius: 8px;
+            display: none;
+            border-left: 4px solid;
+        }
+        .result-section.success {
+            background: #d1fae5;
+            color: #065f46;
+            border-color: var(--success);
+        }
+        .result-section.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: var(--error);
+        }
+
+        /* Stats */
+        .stats-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+            margin-bottom: 32px;
+            border: 1px solid var(--border);
+        }
+        .stats-section h3 {
+            margin: 0 0 20px 0;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        .stat-card h4 {
+            margin: 0 0 12px 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .stat-values {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .stat-values span {
+            padding: 10px 12px;
+            background: #fff;
+            border-radius: 6px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+        }
+
+        /* Tables */
+        .log-content {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .log-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+        .log-table th,
+        .log-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        .log-table th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .log-table tr:hover {
+            background: #f8fafc;
+        }
+
+        /* Spinner */
+        .spinner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.3);
+            backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .spinner-circle {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--border);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 16px;
+        }
+        .spinner p {
+            color: var(--text);
+            font-weight: 600;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Image Preview */
+        .image-preview {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+            margin: 16px 0;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        /* Download Link */
+        .download-link {
+            display: inline-block;
+            margin: 8px 8px 8px 0;
+            padding: 10px 20px;
+            background: var(--success);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-sm);
+        }
+        .download-link:hover {
+            background: #059669;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gradient-dark);
+            color: rgba(255,255,255,0.9);
+            text-align: center;
+            padding: 40px 24px;
+            margin-top: 64px;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-title { font-size: 2.2rem; }
+            .hero-subtitle { font-size: 1.1rem; }
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                margin-top: -40px;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 600px) {
+            .hero { padding: 60px 20px 100px; }
+            .hero-title { font-size: 1.8rem; }
+            .hero-subtitle { font-size: 1rem; }
+            .section { padding: 24px 20px; }
+            .auth-card { padding: 32px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-icon">🔐</div>
+            <h1 class="hero-title">Secure Image Encryption</h1>
+            <p class="hero-subtitle">Protect your sensitive images with military-grade encryption. Fast, secure, and privacy first trusted by professionals worldwide.</p>
+            <div class="hero-features">
+                <div class="hero-feature">AES-256 Encryption</div>
+                <div class="hero-feature">Zero Data Storage</div>
+                <div class="hero-feature">Instant Processing</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authentication Container -->
+    <div id="authContainer" class="auth-container">
+        <div class="auth-card">
+            <h1>Sign In</h1>
+            <p>Access your account to use the encryption service</p>
+            <div id="authMessage" class="message" style="display: none;"></div>
+            
+            <!-- Login Section -->
+            <div id="loginSection" class="auth-section">
+                <h2><span class="icon">🔑</span> Login</h2>
+                <form id="loginForm">
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <div class="password-wrapper">
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                        <span class="password-toggle" onclick="togglePassword('loginPassword', this)">👁️</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                    <button type="button" id="googleLoginBtn" class="btn btn-google" style="width: 100%;">
+                        <span>🌐</span> Sign in with Google
+                    </button>
+                </form>
+                <p style="margin-top:16px; text-align:center;">
+                    <a href="#" id="showRegister">Don't have an account? Register</a>
+                </p>
+            </div>
+            
+            <!-- Register Section -->
+            <div id="registerSection" class="auth-section" style="display: none;">
+                <h2><span class="icon">📝</span> Register</h2>
+                <form id="registerForm">
+                    <input type="email" id="registerEmail" placeholder="Email" required>
+                    <div class="password-wrapper">
+                        <input type="password" id="registerPassword" placeholder="Password (min 6 characters)" required minlength="6">
+                        <span class="password-toggle" onclick="togglePassword('registerPassword', this)">👁️</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                    <button type="button" id="googleRegisterBtn" class="btn btn-google" style="width: 100%;">
+                        <span>🌐</span> Sign up with Google
+                    </button>
+                </form>
+                <p style="margin-top:16px; text-align:center;">
+                    <a href="#" id="showLogin">Already have an account? Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application Container -->
+    <div id="appContainer" class="container" style="display: none;">
+        <div id="userInfo" class="user-info" style="margin-top: -100px; margin-bottom: 120px; position: relative; z-index: 20;"></div>
+
+        <div class="main-content">
+            <!-- Encryption Section -->
+            <div class="section">
+                <h2><span class="icon">📤</span> Encrypt Image</h2>
+                <form id="encryptForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="imageFile">Select Image:</label>
+                        <input type="file" id="imageFile" name="image" accept=".png,.jpg,.jpeg" required>
+                        <div class="file-info" id="imageInfo" style="display:none;"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="encryptPin">Encryption PIN:</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="encryptPin" name="pin" placeholder="Enter secure PIN" required>
+                            <span class="password-toggle" onclick="togglePassword('encryptPin', this)">👁️</span>
+                        </div>
+                        <div class="pin-strength" id="pinStrength" style="display:none;"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        🔒 Encrypt Image
+                    </button>
+                </form>
+                
+                <div id="encryptResult" class="result-section"></div>
+            </div>
+
+            <!-- Decryption Section -->
+            <div class="section">
+                <h2><span class="icon">📥</span> Decrypt Image</h2>
+                <form id="decryptForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="encryptedFile">Select Encrypted File:</label>
+                        <input type="file" id="encryptedFile" name="encrypted_file" accept=".enc" required>
+                        <div class="file-info" id="encryptedInfo" style="display:none;"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="metaFile">Hash File (optional):</label>
+                        <input type="file" id="metaFile" name="meta_file" accept=".meta">
+                        <div class="file-info" id="metaInfo" style="display:none;"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="decryptPin">Decryption PIN:</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="decryptPin" name="pin" placeholder="Enter PIN" required>
+                            <span class="password-toggle" onclick="togglePassword('decryptPin', this)">👁️</span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-secondary" style="width: 100%;">
+                        🔓 Decrypt Image
+                    </button>
+                </form>
+                
+                <div id="decryptResult" class="result-section"></div>
+            </div>
+        </div>
+
+        <!-- Stats Display -->
+        <div id="statsSection" class="stats-section" style="display: none;">
+            <h3>📊 Encryption Statistics</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Entropy</h4>
+                    <div class="stat-values">
+                        <span>Before: <span id="entropyBefore">-</span></span>
+                        <span>After: <span id="entropyAfter">-</span></span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h4>File Size</h4>
+                    <div class="stat-values">
+                        <span>Before: <span id="sizeBefore">-</span> KB</span>
+                        <span>After: <span id="sizeAfter">-</span> KB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Log Section -->
+        <div class="section">
+            <h2><span class="icon">📋</span> Activity Logs</h2>
+            <button id="viewLogsBtn" class="btn btn-info">
+                📄 View Activity Log
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 Secure Image Encryption &mdash; Built for privacy, security, and peace of mind.
+    </footer>
+
+    <!-- Log Authentication Modal -->
+    <div id="logModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>🔐 Log Access Authentication</h3>
+            <form id="logAuthForm">
+                <div class="form-group">
+                    <label for="logUsername">Username:</label>
+                    <input type="text" id="logUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="logPassword">Password:</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="logPassword" required>
+                        <span class="password-toggle" onclick="togglePassword('logPassword', this)">👁️</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Log Display Modal -->
+    <div id="logDisplayModal" class="modal">
+        <div class="modal-content log-content">
+            <span class="close">&times;</span>
+            <h3>📋 Activity Log</h3>
+            <div id="logDisplay"></div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="spinner" style="display: none;">
+        <div class="spinner-circle"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, setPersistence, browserLocalPersistence } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js';
+        import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBV-zAo0GNgna_KmAvwqbi7XCEf4J0dMTU",
+            authDomain: "image-encryption-93417.firebaseapp.com",
+            projectId: "image-encryption-93417",
+            storageBucket: "image-encryption-93417.appspot.com",
+            messagingSenderId: "1003767052492",
+            appId: "1:1003767052492:web:bc0cdf250486376052ea69"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        class AuthManager {
+            constructor() {
+                this.currentUser = null;
+                this.isProcessingRedirect = false;
+                this.authInitialized = false;
+                this.isLoggingIn = false; // Prevent double-clicks
+                this.init();
+            }
+
+            async init() {
+                // Enable persistence FIRST before any auth operations
+                try {
+                    await setPersistence(auth, browserLocalPersistence);
+                    console.log('✅ Persistence enabled');
+                } catch (error) {
+                    console.error('❌ Persistence error:', error);
+                }
+
+                // Handle redirect result (for Google login in WebView)
+                try {
+                    this.isProcessingRedirect = true;
+                    const result = await getRedirectResult(auth);
+                    if (result && result.user) {
+                        console.log('✅ Redirect result detected:', result.user.email);
+                        await this.createUserProfile(result.user);
+                        this.showMessage('✅ Login successful!', 'success');
+                    }
+                } catch (error) {
+                    if (error.code !== 'auth/null-user') {
+                        console.error('❌ Redirect error:', error);
+                        this.showMessage(`❌ Login error: ${error.message}`, 'error');
+                    }
+                } finally {
+                    this.isProcessingRedirect = false;
+                }
+
+                // Set up auth state listener
+                onAuthStateChanged(auth, (user) => {
+                    console.log('🔄 Auth state changed:', user ? `✅ ${user.email}` : '❌ logged out');
+                    this.currentUser = user;
+                    this.authInitialized = true;
+                    this.updateUI();
+                });
+
+                this.setupEventListeners();
+            }
+
+            async createUserProfile(user) {
+                try {
+                    await setDoc(doc(db, 'users', user.uid), {
+                        email: user.email,
+                        createdAt: new Date(),
+                        encryptionCount: 0
+                    }, { merge: true });
+                } catch (error) {
+                    console.warn('Firestore profile creation failed:', error);
+                }
+            }
+
+            setupEventListeners() {
+                // Login form
+                document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const email = document.getElementById('loginEmail').value;
+                    const password = document.getElementById('loginPassword').value;
+                    
+                    try {
+                        await signInWithEmailAndPassword(auth, email, password);
+                        this.showMessage('✅ Login successful!', 'success');
+                    } catch (error) {
+                        this.showMessage(`❌ Login failed: ${error.message}`, 'error');
+                    }
+                });
+
+                // Register form
+                document.getElementById('registerForm')?.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const email = document.getElementById('registerEmail').value;
+                    const password = document.getElementById('registerPassword').value;
+                    
+                    try {
+                        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                        await this.createUserProfile(userCredential.user);
+                        this.showMessage('✅ Registration successful!', 'success');
+                    } catch (error) {
+                        this.showMessage(`❌ Registration failed: ${error.message}`, 'error');
+                    }
+                });
+
+                // Google login buttons
+                const handleGoogleLogin = async () => {
+                    // Prevent multiple simultaneous login attempts
+                    if (this.isLoggingIn) {
+                        console.log('⏳ Login already in progress, please wait...');
+                        return;
+                    }
+                    
+                    this.isLoggingIn = true;
+                    const provider = new GoogleAuthProvider();
+                    provider.setCustomParameters({
+                        prompt: 'select_account'
+                    });
+                    
+                    try {
+                        // Detect if running in WebView/embedded browser
+                        const isWebView = /wv|WebView|Android.*Version\/[\d.]+.*Safari/i.test(navigator.userAgent);
+                        
+                        if (isWebView) {
+                            // Use redirect for WebView (Android APK)
+                            console.log('📱 Using redirect for WebView');
+                            await signInWithRedirect(auth, provider);
+                        } else {
+                            // Use popup for normal browsers
+                            console.log('🌐 Using popup for browser');
+                            console.log('🔵 Opening popup...');
+                            const result = await signInWithPopup(auth, provider);
+                            console.log('🟢 Popup returned with result:', result);
+                            console.log('✅ Popup login successful:', result.user.email);
+                            console.log('👤 User UID:', result.user.uid);
+                            await this.createUserProfile(result.user);
+                            console.log('💾 User profile created');
+                            this.showMessage('✅ Google login successful!', 'success');
+                        }
+                    } catch (error) {
+                        console.error('❌ Google login error:', error);
+                        console.error('❌ Error code:', error.code);
+                        console.error('❌ Error message:', error.message);
+                        
+                        // Ignore cancelled popup errors (user closed popup or double-clicked)
+                        if (error.code === 'auth/cancelled-popup-request' || error.code === 'auth/popup-closed-by-user') {
+                            console.log('ℹ️ Popup cancelled - this is normal if you clicked twice or closed the popup');
+                        } else if (error.code === 'auth/popup-blocked') {
+                            console.log('🔄 Popup blocked, falling back to redirect');
+                            try {
+                                await signInWithRedirect(auth, provider);
+                            } catch (redirectError) {
+                                console.error('❌ Redirect error:', redirectError);
+                                this.showMessage(`❌ Google login failed: ${redirectError.message}`, 'error');
+                            }
+                        } else {
+                            this.showMessage(`❌ Google login failed: ${error.message}`, 'error');
+                        }
+                    } finally {
+                        // Reset the login flag after a short delay
+                        setTimeout(() => {
+                            this.isLoggingIn = false;
+                        }, 1000);
+                    }
+                };
+
+                document.getElementById('googleLoginBtn')?.addEventListener('click', handleGoogleLogin);
+                document.getElementById('googleRegisterBtn')?.addEventListener('click', handleGoogleLogin);
+
+                // Toggle between login/register
+                document.getElementById('showRegister')?.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.getElementById('loginSection').style.display = 'none';
+                    document.getElementById('registerSection').style.display = 'block';
+                });
+
+                document.getElementById('showLogin')?.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.getElementById('registerSection').style.display = 'none';
+                    document.getElementById('loginSection').style.display = 'block';
+                });
+
+                // Modal close buttons
+                document.querySelectorAll('.close').forEach(closeBtn => {
+                    closeBtn.addEventListener('click', (e) => {
+                        e.target.closest('.modal').style.display = 'none';
+                    });
+                });
+
+                window.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('modal')) {
+                        e.target.style.display = 'none';
+                    }
+                });
+
+                // View Logs button
+                document.getElementById('viewLogsBtn')?.addEventListener('click', () => {
+                    document.getElementById('logModal').style.display = 'block';
+                });
+
+                // Log authentication
+                document.getElementById('logAuthForm')?.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const username = document.getElementById('logUsername').value;
+                    const password = document.getElementById('logPassword').value;
+                    
+                    try {
+                        const response = await fetch(`${this.getApiUrl()}/authenticate_logs`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ username, password })
+                        });
+                        const data = await response.json();
+
+                        if (data.success) {
+                            document.getElementById('logModal').style.display = 'none';
+                            document.getElementById('logDisplayModal').style.display = 'block';
+                            await this.loadActivityLogs();
+                        } else {
+                            this.showMessage('❌ Invalid credentials', 'error');
+                        }
+                    } catch (error) {
+                        this.showMessage('❌ Authentication error', 'error');
+                    }
+                });
+
+                // Encryption form
+                document.getElementById('encryptForm')?.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const formData = new FormData(e.target);
+                    
+                    this.showLoading();
+                    this.hideResult('encryptResult');
+
+                    try {
+                        const response = await fetch(`${this.getApiUrl()}/encrypt`, {
+                            method: 'POST',
+                            body: formData
+                        });
+
+                        const data = await response.json();
+                        this.hideLoading();
+
+                        if (data.success) {
+                            let encryptedLink, metaLink;
+                            
+                            // Check if base64 data is available (APK/direct download)
+                            if (data.encrypted_data && data.meta_data) {
+                                // Create blob URLs from base64 data (works in APK)
+                                const encBlob = new Blob([Uint8Array.from(atob(data.encrypted_data), c => c.charCodeAt(0))], { type: 'application/octet-stream' });
+                                const metaBlob = new Blob([data.meta_data], { type: 'text/plain' });
+                                
+                                encryptedLink = URL.createObjectURL(encBlob);
+                                metaLink = URL.createObjectURL(metaBlob);
+                            } else {
+                                // Fallback to server download endpoint (web browsers)
+                                encryptedLink = `${this.getApiUrl()}/download/${data.encrypted_filename}`;
+                                metaLink = `${this.getApiUrl()}/download/${data.meta_filename}`;
+                            }
+                            
+                            this.showResult('encryptResult', `
+                                ✅ <strong>Encryption Successful!</strong><br>
+                                📁 Encrypted file: ${data.encrypted_filename}<br>
+                                🔑 Hash file: ${data.meta_filename}<br>
+                                <div style="margin-top: 15px;">
+                                    <a href="${encryptedLink}" download="${data.encrypted_filename}" class="download-link">📥 Download Encrypted File</a>
+                                    <a href="${metaLink}" download="${data.meta_filename}" class="download-link">📄 Download Hash File</a>
+                                </div>
+                            `);
+                            this.displayStats(data.stats, 'encrypt');
+                        } else {
+                            this.showResult('encryptResult', `❌ Encryption failed: ${data.error}`, false);
+                        }
+                    } catch (error) {
+                        this.hideLoading();
+                        this.showResult('encryptResult', `❌ Error: ${error.message}`, false);
+                    }
+                });
+
+                // Decryption form
+                document.getElementById('decryptForm')?.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const formData = new FormData(e.target);
+                    
+                    this.showLoading();
+                    this.hideResult('decryptResult');
+
+                    try {
+                        const response = await fetch(`${this.getApiUrl()}/decrypt`, {
+                            method: 'POST',
+                            body: formData
+                        });
+
+                        const data = await response.json();
+                        this.hideLoading();
+
+                        if (data.success) {
+                            this.showResult('decryptResult', `
+                                ✅ <strong>Decryption Successful!</strong><br>
+                                🖼️ Image decrypted successfully<br>
+                                ${data.stats.integrity_verified ? '✅ Integrity verified' : '⚠️ No integrity check'}
+                                <br><br>
+                                <img src="data:image/png;base64,${data.decrypted_image}" class="image-preview" alt="Decrypted Image">
+                                <br>
+                                <a href="${this.getApiUrl()}/download/${data.decrypted_filename}" class="download-link">📥 Download Image</a>
+                            `);
+                            this.displayStats(data.stats, 'decrypt');
+                        } else {
+                            this.showResult('decryptResult', `❌ Decryption failed: ${data.error}`, false);
+                        }
+                    } catch (error) {
+                        this.hideLoading();
+                        this.showResult('decryptResult', `❌ Error: ${error.message}`, false);
+                    }
+                });
+
+                // PIN strength checker
+                document.getElementById('encryptPin')?.addEventListener('input', async (e) => {
+                    const pin = e.target.value;
+                    const pinStrength = document.getElementById('pinStrength');
+                    
+                    if (pin.length === 0) {
+                        pinStrength.style.display = 'none';
+                        return;
+                    }
+
+                    try {
+                        const response = await fetch(`${this.getApiUrl()}/check_pin_strength`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ pin })
+                        });
+
+                        const data = await response.json();
+                        pinStrength.textContent = `PIN Strength: ${data.strength}`;
+                        pinStrength.className = `pin-strength ${data.strength.toLowerCase()}`;
+                        pinStrength.style.display = 'block';
+                    } catch (error) {
+                        console.error('Error checking PIN strength:', error);
+                    }
+                });
+
+                // File info display
+                const showFileInfo = (inputId, infoId) => {
+                    document.getElementById(inputId)?.addEventListener('change', (e) => {
+                        const file = e.target.files[0];
+                        const infoDiv = document.getElementById(infoId);
+                        if (file) {
+                            infoDiv.innerHTML = `<strong>Selected:</strong> ${file.name}<br><strong>Size:</strong> ${(file.size / 1024).toFixed(2)} KB`;
+                            infoDiv.style.display = 'block';
+                        } else {
+                            infoDiv.style.display = 'none';
+                        }
+                    });
+                };
+
+                showFileInfo('imageFile', 'imageInfo');
+                showFileInfo('encryptedFile', 'encryptedInfo');
+                showFileInfo('metaFile', 'metaInfo');
+            }
+
+            updateUI() {
+                const authContainer = document.getElementById('authContainer');
+                const appContainer = document.getElementById('appContainer');
+                const userInfo = document.getElementById('userInfo');
+
+                if (this.currentUser) {
+                    // User is logged in - show app, hide auth
+                    console.log('✅ Showing app for user:', this.currentUser.email);
+                    authContainer.style.display = 'none';
+                    appContainer.style.display = 'block';
+                    userInfo.innerHTML = `
+                        <span>Welcome, ${this.currentUser.email}</span>
+                        <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+                    `;
+                    
+                    // Attach logout handler (remove old listener first)
+                    const logoutBtn = document.getElementById('logoutBtn');
+                    if (logoutBtn) {
+                        logoutBtn.onclick = async () => {
+                            try {
+                                console.log('🔒 Logging out...');
+                                await signOut(auth);
+                                this.showMessage('✅ Logged out successfully!', 'success');
+                            } catch (error) {
+                                console.error('❌ Logout error:', error);
+                                this.showMessage(`❌ Logout failed: ${error.message}`, 'error');
+                            }
+                        };
+                    }
+                } else {
+                    // User is logged out - show auth, hide app
+                    console.log('❌ Showing login form');
+                    authContainer.style.display = 'flex';
+                    appContainer.style.display = 'none';
+                    userInfo.innerHTML = '';
+                }
+            }
+
+            async loadActivityLogs() {
+                const logDisplay = document.getElementById('logDisplay');
+                try {
+                    const response = await fetch(`${this.getApiUrl()}/get_logs`);
+                    const data = await response.json();
+
+                    if (data.logs && data.logs.length > 0) {
+                        let logHTML = '<table class="log-table"><thead><tr><th>Timestamp</th><th>Event</th></tr></thead><tbody>';
+                        data.logs.forEach(row => {
+                            logHTML += `<tr><td>${row[0]}</td><td>${row[1]}</td></tr>`;
+                        });
+                        logHTML += '</tbody></table>';
+                        logDisplay.innerHTML = logHTML;
+                    } else {
+                        logDisplay.innerHTML = '<p>No logs available.</p>';
+                    }
+                } catch (error) {
+                    logDisplay.innerHTML = '<p>Error loading logs.</p>';
+                }
+            }
+
+            getApiUrl() {
+                const host = window.location.hostname;
+                if (host === 'localhost' || host === '127.0.0.1' || /^(10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)/.test(host)) {
+                    return `http://${host}:5500`;
+                }
+                return 'https://secure-image-app-k8rm.onrender.com';
+            }
+
+            showLoading() {
+                document.getElementById('loadingSpinner').style.display = 'flex';
+            }
+
+            hideLoading() {
+                document.getElementById('loadingSpinner').style.display = 'none';
+            }
+
+            showResult(elementId, message, isSuccess = true) {
+                const element = document.getElementById(elementId);
+                if (element) {
+                    element.innerHTML = message;
+                    element.className = `result-section ${isSuccess ? 'success' : 'error'}`;
+                    element.style.display = 'block';
+                }
+            }
+
+            hideResult(elementId) {
+                const element = document.getElementById(elementId);
+                if (element) {
+                    element.style.display = 'none';
+                }
+            }
+
+            displayStats(stats, operation) {
+                const statsSection = document.getElementById('statsSection');
+                if (statsSection && stats) {
+                    document.getElementById('entropyBefore').textContent = stats.entropy_before ? stats.entropy_before.toFixed(4) : '-';
+                    document.getElementById('entropyAfter').textContent = stats.entropy_after ? stats.entropy_after.toFixed(4) : '-';
+                    document.getElementById('sizeBefore').textContent = stats.size_before || '-';
+                    document.getElementById('sizeAfter').textContent = stats.size_after || '-';
+                    statsSection.style.display = 'block';
+                }
+            }
+
+            showMessage(message, type) {
+                const messageDiv = document.getElementById('authMessage');
+                if (messageDiv) {
+                    messageDiv.innerHTML = message;
+                    messageDiv.className = `message ${type}`;
+                    messageDiv.style.display = 'block';
+                    setTimeout(() => { messageDiv.style.display = 'none'; }, 5000);
+                }
+            }
+        }
+
+        // Initialize AuthManager when DOM is ready
+        new AuthManager();
+
+        // Password toggle function
+        window.togglePassword = function(inputId, toggleIcon) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                toggleIcon.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                toggleIcon.textContent = '👁️';
+            }
+        };
+    </script>
+</body>
+</html>
